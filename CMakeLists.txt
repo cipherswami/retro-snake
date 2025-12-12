@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(retro-snake VERSION 0.1.0 LANGUAGES C)
+project(retro-snake VERSION 0.1.1 LANGUAGES C)
 
 # Configure CMake
 set(CMAKE_C_STANDARD 11)
@@ -9,8 +9,20 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # SDL build options
 set(SDL_SHARED OFF CACHE BOOL "Build SDL3 as shared library" FORCE)
 set(SDL_STATIC ON CACHE BOOL "Build SDL3 as static library" FORCE)
-set(SDL_TEST_LIBRARY OFF CACHE BOOL "Build SDL3 test library" FORCE)
-set(SDL_TESTS OFF CACHE BOOL "Build SDL3 tests" FORCE)
+
+# Disable SDL Extras
+set(SDL_AUDIO     OFF CACHE BOOL "" FORCE)
+set(SDL_JOYSTICK  OFF CACHE BOOL "" FORCE)
+set(SDL_HAPTIC    OFF CACHE BOOL "" FORCE)
+set(SDL_HIDAPI    OFF CACHE BOOL "" FORCE)
+set(SDL_CAMERA    OFF CACHE BOOL "" FORCE)
+set(SDL_SENSOR    OFF CACHE BOOL "" FORCE)
+set(SDL_DIALOG    OFF CACHE BOOL "" FORCE)
+set(SDL_TRAY      OFF CACHE BOOL "" FORCE)
+set(SDL_POWER     OFF CACHE BOOL "" FORCE)
+set(SDL_GPU       OFF CACHE BOOL "" FORCE)
+set(SDL_VIDEO     ON  CACHE BOOL "" FORCE)
+set(SDL_RENDER    ON  CACHE BOOL "" FORCE)
 
 # Add SDL Library
 add_subdirectory(external/SDL)
@@ -23,18 +35,3 @@ add_executable(${PROJECT_NAME} ${SOURCES})
 
 # Link SDL3 static library
 target_link_libraries(${PROJECT_NAME} PRIVATE SDL3::SDL3)
-
-# Platform-specific settings
-if(WIN32)
-  # Windows-specific: hide console in release builds
-  if(CMAKE_BUILD_TYPE STREQUAL "release")
-    set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE TRUE)
-  endif()
-endif()
-
-if(APPLE)
-  # macOS-specific settings
-  if(CMAKE_BUILD_TYPE STREQUAL "release")
-    set_target_properties(${PROJECT_NAME} PROPERTIES MACOSX_BUNDLE FALSE)
-  endif()
-endif()

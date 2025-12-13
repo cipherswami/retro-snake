@@ -1,10 +1,9 @@
-cmake_minimum_required(VERSION 3.16)
-project(retro-snake VERSION 0.1.1 LANGUAGES C)
+cmake_minimum_required(VERSION 3.28)
+project(retro-snake VERSION 0.1.2 LANGUAGES C)
 
 # Configure CMake
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # SDL build options
 set(SDL_SHARED OFF CACHE BOOL "Build SDL3 as shared library" FORCE)
@@ -21,8 +20,8 @@ set(SDL_DIALOG    OFF CACHE BOOL "" FORCE)
 set(SDL_TRAY      OFF CACHE BOOL "" FORCE)
 set(SDL_POWER     OFF CACHE BOOL "" FORCE)
 set(SDL_GPU       OFF CACHE BOOL "" FORCE)
-set(SDL_VIDEO     ON  CACHE BOOL "" FORCE)
-set(SDL_RENDER    ON  CACHE BOOL "" FORCE)
+set(SDL_X11_XTEST      OFF CACHE BOOL "" FORCE)
+set(SDL_X11_XSCRNSAVER OFF CACHE BOOL "" FORCE)
 
 # Add SDL Library
 add_subdirectory(external/SDL)
@@ -33,5 +32,5 @@ file(GLOB SOURCES "src/*.c")
 # Create executable
 add_executable(${PROJECT_NAME} ${SOURCES})
 
-# Link SDL3 static library
+# Link libraries
 target_link_libraries(${PROJECT_NAME} PRIVATE SDL3::SDL3)
